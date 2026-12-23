@@ -6,7 +6,7 @@
      ======= Intel(R) Decimal Floating-Point Math Library v2.6 ========
      ==================================================================
 
-                                                      November 5, 2026
+                                                      December 22, 2026
 
 
      ******************************************************************
@@ -220,6 +220,10 @@
                    and for Microsoft cl, /fp:strict is used for all sources.
                    Note: This update was made out of caution, as no error was observed in
                    testing with the default builds.
+                   4. The bid128dq_div function was updated to restore the caller's binary
+                   rounding mode on its final return path. Before the fix, if the caller's
+                   rounding mode was not round-to-nearest-even, a call that returned through
+                   this path left the rounding mode set to round-to-nearest-even.
                    The library was tested in Linux and Windows.
 
 1. INTRODUCTION
